@@ -20,7 +20,7 @@ Utilise le **NLP (Sentence-Transformers)**, une **Base Vectorielle (Milvus)** et
 *   **🧭 Music Pathfinder** : Génère un voyage musical fluide (interpolation vectorielle) entre deux artistes.
 *   **🎧 Lecteur Hybride** : Écoute immédiate via Deezer, YouTube ou GutsOfDarkness.
 
-> **[📖 Voir la Documentation Complète (HTML)](file:///c%3A/S5/music-recommender/docs/index.html)**
+> **[📖 Voir la Documentation Complète (HTML)](https://1music-1recommender1.netlify.app/)**
 
 ---
 
