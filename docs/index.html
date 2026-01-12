@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier Technique - Music Recommender System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0E0E0E;
+            --bg-secondary: #181818;
+            --bg-tertiary: #222222;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+            --accent: #1DB954;
+            --accent-dim: rgba(29, 185, 84, 0.1);
+            --code-bg: #2b2b2b;
+            --border: #333333;
+            --spacing-unit: 8px;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+        }
+
+        /* --- LAYOUT --- */
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 60px 80px;
+            max-width: 1200px;
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-item {
+            margin-bottom: 12px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 4rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--accent);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: #ccc;
+            text-align: justify;
+        }
+
+        strong {
+            color: #fff;
+        }
+
+        /* --- COMPONENTS --- */
+        .alert {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #ff9f43;
+        }
+
+        pre {
+            background: var(--bg-tertiary);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: #f8f8f2;
+        }
+
+        figure {
+            margin: 40px 0;
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        figcaption {
+            margin-top: 15px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* --- TABLES --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--bg-secondary);
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-tertiary);
+            color: var(--accent);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="nav-title">M.R.S Doc</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#intro" class="nav-link">1. Introduction Global</a></li>
+                <li class="nav-item"><a href="#vision" class="nav-link">2. Vision & Parcours</a></li>
+                <li class="nav-item"><a href="#architecture" class="nav-link">3. Architecture Système</a></li>
+                <li class="nav-item"><a href="#tech" class="nav-link">4. Choix Technologiques</a></li>
+                <li class="nav-item"><a href="#data" class="nav-link">5. Modélisation Vectorielle</a></li>
+                <li class="nav-item"><a href="#backend" class="nav-link">6. Implémentation Backend</a></li>
+                <li class="nav-item"><a href="#frontend" class="nav-link">7. Implémentation Frontend</a></li>
+                <li class="nav-item"><a href="#3d-map" class="nav-link">8. Visualisation 3D (Map)</a></li>
+                <li class="nav-item"><a href="#pathfinder" class="nav-link">9. Cas Complexe: Pathfinder</a></li>
+                <li class="nav-item"><a href="#conclusion" class="nav-link">10. Bilan & Perspectives</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENT -->
+        <main class="main-content">
+
+            <header style="margin-bottom: 60px; border-bottom: 1px solid var(--border); padding-bottom: 40px;">
+                <h1>Music Recommender System</h1>
+                <p style="font-size: 1.2rem; color: var(--accent);">Dossier Technique de Projet de Fin d'Études</p>
+                <div style="margin-top: 20px;">
+                    <span class="tech-badge">Python 3.10</span>
+                    <span class="tech-badge">FastAPI</span>
+                    <span class="tech-badge">Milvus 2.4</span>
+                    <span class="tech-badge">Streamlit</span>
+                    <span class="tech-badge">Docker</span>
+                    <span class="tech-badge">Llama 3 (LLM)</span>
+                </div>
+            </header>
+
+            <!-- 1. INTRO -->
+            <section id="intro">
+                <h2>1. Présentation Générale du Projet</h2>
+
+                <h3>1.1 Contexte Académique</h3>
+                <p>
+                    Ce projet a été conçu et développé dans le cadre du module Techniques d'Intelligence Artificielle.
+                    Il vise à démontrer la maîtrise d'une chaîne de traitement
+                    de données complète ("Full Stack Data"), allant de l'ingestion de données brutes non structurées à
+                    leur valorisation au sein d'une interface utilisateur interactive.
+                </p>
+
+                <h3>1.2 Problématique : Le "Filter Bubble" Musical</h3>
+                <p>
+                    Les algorithmes de recommandation dominants (Filtrage Collaboratif utilisé par Spotify, Netflix)
+                    reposent sur les corrélations d'écoute : <em>"Les gens qui ont aimé X ont aimé Y"</em>. Bien
+                    qu'efficace, cette méthode présente des limites majeures :
+                </p>
+                <ul>
+                    <li><strong>Cold Start (Démarrage à froid) :</strong> Un nouvel album sans historique d'écoute est
+                        invisible.</li>
+                    <li><strong>Bulle de Filtre :</strong> L'utilisateur reste confiné dans sa zone de confort
+                        statistique.</li>
+                    <li><strong>Manque de Sémantique :</strong> L'algorithme ne "comprend" pas pourquoi deux musiques se
+                        ressemblent (ambiance, texture, émotion).</li>
+                </ul>
+                <p>
+                    <strong>La solution proposée :</strong> Un moteur de recommandation basé sur le contenu
+                    ("Content-Based Filtering") utilisant le <strong>Traitement Automatique du Langage Naturel
+                        (NLP)</strong>. En analysant les critiques (chroniques) rédigées par des humains, le système
+                    capture la dimension émotionnelle et stylistique de la musique pour proposer des recommandations
+                    basées sur le <em>sens</em>.
+                </p>
+            </section>
+
+            <!-- 2. VISION -->
+            <section id="vision">
+                <h2>2. Vision Utilisateur & Parcours Fonctionnel</h2>
+                <p>
+                    L'application se positionne non pas comme un lecteur de musique, mais comme un <strong>outil
+                        d'exploration assistée par intelligence artificielle</strong>. Elle s'adresse aux auditeurs
+                    exigeants ("Diggers") cherchant à explorer des niches musicales spécifiques.
+                </p>
+
+                <figure>
+                    <img src="images/visuel_search.png" alt="Interface de Recherche Sémantique">
+                    <figcaption>Figure 1 : Interface de Recherche Sémantique. L'utilisateur peut rechercher par concept
+                        ("Dark ambient ritual") et voir instantanément les albums correspondants avec leur score de
+                        pertinence.</figcaption>
+                </figure>
+
+                <h3>Parcours Utilisateur Principal</h3>
+                <ol>
+                    <li><strong>Expression du Besoin :</strong> L'utilisateur exprime une envie, soit par mots-clés
+                        techniques (Mode Recherche), soit par description abstraite via le module "Vibe Wizard" (ex:
+                        <em>"Une musique pour conduire la nuit sous la pluie"</em>).
+                    </li>
+                    <li><strong>Traduction Intelligente :</strong> Le système utilise un LLM (Llama 3) pour interpréter
+                        cette intention et la convertir en vecteurs de recherche.</li>
+                    <li><strong>Découverte Visuelle :</strong> Les résultats sont présentés sous forme de cartes
+                        enrichies, ou visualisés dans leur contexte global sur la Carte 3D.</li>
+                    <li><strong>Écoute Exploratoire :</strong> Un clic sur un résultat déclenche instantanément la
+                        lecture d'un extrait (API Deezer) ou redirige vers une écoute complète (YouTube/Guts of
+                        Darkness), permettant une validation immédiate de la recommandation.</li>
+                </ol>
+            </section>
+
+            <!-- 3. ARCHITECTURE -->
+            <section id="architecture">
+                <h2>3. Architecture Générale</h2>
+                <p>
+                    Pour garantir maintenabilité, scalabilité et robustesse, le projet respecte les principes de
+                    l'architecture <strong>Microservices</strong> (simplifiée pour le contexte académique). Chaque
+                    composant a une responsabilité unique et communique via des protocoles standardisés.
+                </p>
+
+                <div class="alert">
+                    <strong>Schéma Conceptuel :</strong>
+                    Client Streamlit (Frontend) ➔ API FastAPI (Backend) ➔ Milvus (Vector DB) + Groq (LLM Service)
+                </div>
+
+                <ul>
+                    <li><strong>Frontend (Streamlit) :</strong> Couche de présentation. Elle est "stateless" entre les
+                        sessions mais gère un "Session State" interne pour la navigation. Elle ne contient aucune
+                        logique métier lourde et se contente de consommer l'API.</li>
+                    <li><strong>Backend (FastAPI) :</strong> Cerveau du système. Il expose des endpoints REST
+                        (`/search`, `/pathfinder`, `/explore`). Il gère la logique de RAG (Retrieval-Augmented
+                        Generation), la connexion à la base de données, et l'orchestration des appels aux services tiers
+                        (Groq, Deezer).</li>
+                    <li><strong>Base de Données Vectorielle (Milvus) :</strong> Dockerisée. Elle stocke les embeddings
+                        (vecteurs de 384 dimensions) et effectue les calculs de similarité (Approximate Nearest
+                        Neighbor) à haute performance.</li>
+                </ul>
+
+                <h3>Flux de Données (Data Flow)</h3>
+                <pre><code>[Data Ingestion (Scraping)] 
+       ⬇ 
+[Preprocessing & Cleaning] 
+       ⬇ 
+[Vectorisation (Transformer)] ➔ [Parquet Metadata Storage]
+       ⬇ 
+[Milvus Indexing (HNSW)]</code></pre>
+            </section>
+
+            <!-- 4. TECH -->
+            <section id="tech">
+                <h2>4. Technologies et Outils</h2>
+                <p>Chaque technologie a été sélectionnée pour répondre à une contrainte spécifique du projet.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technologie</th>
+                            <th>Rôle</th>
+                            <th>Justification du Choix</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Python 3.10</strong></td>
+                            <td>Langage Global</td>
+                            <td>Standard de facto en Data Science/IA. Libraries matures (Pandas, Numpy, Pytorch).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FastAPI</strong></td>
+                            <td>Backend API</td>
+                            <td>Performance asynchrone (ASGI). Génération automatique de la documentation (Swagger UI).
+                                Validation robuste des données via <strong>Pydantic</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Milvus 2.4</strong></td>
+                            <td>Vector Database</td>
+                            <td>SGBD spécialisé pour les vecteurs. Supporte l'indexation <strong>HNSW</strong>
+                                (Hierarchical Navigable Small World) pour des recherches en O(log N), indispensable pour
+                                le passage à l'échelle (> 1M items).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sentence-Transformers</strong></td>
+                            <td>NLP Model</td>
+                            <td>Utilisation du modèle pré-entraîné `all-MiniLM-L6-v2`. Compromis optimal entre vitesse
+                                d'inférence (adapté CPU) et qualité sémantique.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Groq (Llama 3)</strong></td>
+                            <td>Generative AI</td>
+                            <td>Fournisseur d'inférence LLM ultra-rapide (LPUs). Permet une latence en temps réel (< 1s)
+                                    critique pour l'expérience utilisateur (Vibe Wizard).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Streamlit</strong></td>
+                            <td>Frontend</td>
+                            <td>Permet un prototypage rapide d'interfaces Data. Intégration native avec Plotly et
+                                Pandas. Idéal pour un POC (Proof of Concept) avancé.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 5. MODELISATION -->
+            <section id="data">
+                <h2>5. Modélisation des Données & Espace Vectoriel</h2>
+                <p>
+                    Contrairement à une base de données relationnelle classique, le cœur du système repose sur la
+                    représentation vectorielle des données non structurées.
+                </p>
+
+                <h3>Construction de l'Embedding (Le "Sens")</h3>
+                <p>
+                    Pour représenter mathématiquement un album, nous construisons un "Document" textuel synthétique
+                    concaténant plusieurs champs stratégiques :
+                </p>
+                <pre><code>Document = Titre + Artiste + Styles + Chronique Complète</code></pre>
+                <p>
+                    Ce texte est passé dans le Transformer qui produit un vecteur dense de 384 dimensions ($d=384$).
+                    Chaque dimension capture une caractéristique sémantique abstraite (ex: dimension 42 = "agressivité",
+                    dimension 128 = "instrumentation électronique").
+                </p>
+
+                <h3>Schema de Données (Milvus Collection)</h3>
+                <ul>
+                    <li><strong>Primary Key (int64) :</strong> ID unique de l'album.</li>
+                    <li><strong>Embedding (float_vector[384]) :</strong> Vecteur de features. Indexé via HNSW (M=16,
+                        efConstruction=500).</li>
+                    <li><strong>Métadonnées scalaires :</strong> <code>artist_name</code>, <code>album_name</code>
+                        (stockées pour éviter un lookup couteux vers une DB SQL).</li>
+                </ul>
+            </section>
+
+            <!-- 6. BACKEND -->
+            <section id="backend">
+                <h2>6. Fonctionnement Backend Détaillé</h2>
+
+                <h3>Endpoint Stratégique : <code>POST /search</code></h3>
+                <p>
+                    La logique de recherche implémente un pattern <strong>Hybride (Vector + Metadata)</strong> :
+                </p>
+                <ol>
+                    <li><strong>Query Embedding :</strong> La requête utilisateur $q$ est vectorisée $\rightarrow V_q$.
+                    </li>
+                    <li><strong>ANN Search (Approximate Nearest Neighbor) :</strong> Milvus scanne l'index pour trouver
+                        les $N$ plus proches voisins de $V_q$ selon la distance Cosine.
+                        <br><em>Formule :</em> $Sim(A, B) = \frac{A \cdot B}{||A|| ||B||}$
+                    </li>
+                    <li><strong>Filtering (Post-Processing) :</strong> Les résultats bruts sont filtrés en mémoire
+                        Python (FastAPI) pour appliquer les contraintes métier strictes (ex: <code>note > 4.0</code>,
+                        <code>style == 'Jazz'</code>).
+                        <br><em>Note :</em> Le choix du post-filtering (vs pre-filtering dans Milvus) a été fait pour
+                        garantir une flexibilité maximale sur les critères complexes, au prix d'une légère surcharge
+                        CPU.
+                    </li>
+                </ol>
+
+                <h3>Intégration LLM (Le "Vibe Translator")</h3>
+                <p>
+                    Le Vibe Wizard utilise une technique de <strong>Few-Shot Prompting</strong>. Nous envoyons au LLM un
+                    System Prompt strict lui demandant d'agir comme un expert musical et de traduire une description
+                    émotionnelle en une liste de tags techniques (genres, instruments, tempos) pondérés, qui sont
+                    ensuite injectés dans le moteur de recherche.
+                </p>
+                <figure>
+                    <img src="images/visuel_vibe.png" alt="Vibe Wizard Workflow">
+                    <figcaption>Figure 2 : Traduction d'une "Vibe" (Prompt Utilisateur) en mots-clés sémantiques par le
+                        LLM.</figcaption>
+                </figure>
+            </section>
+
+            <!-- 7. FRONTEND -->
+            <section id="frontend">
+                <h2>7. Implémentation Frontend & UX</h2>
+                <p>
+                    L'interface a été conçue pour maximiser l'immersion "Dark Mode" (inspirée de Spotify).
+                </p>
+
+                <h3>Composant : Carte Album Intelligente</h3>
+                <p>
+                    Chaque album est affiché via un composant réutilisable (`display_album_card`) qui gère dynamiquement
+                    :
+                </p>
+                <ul>
+                    <li><strong>Le Score Relatif :</strong> Plutôt qu'un score de similarité brut (ex: 0.65), nous
+                        affichons un pourcentage normalisé par rapport au meilleur résultat de la page. Le 1er résultat
+                        est forcé à 98% pour ancrer la perception utilisateur ("Spotify Trick").</li>
+                    <li><strong>Le Lecteur Hybride :</strong> Le système tente d'abord de charger le Widget Deezer (via
+                        l'API publique Deezer). En cas d'échec (album absent), il génère dynamiquement un bouton de
+                        "Recherche Intelligente" vers YouTube, garantissant que l'utilisateur peut toujours écouter le
+                        résultat.</li>
+                </ul>
+                <figure>
+                    <img src="images/visuel_cards.png" alt="Composant Carte Album">
+                    <figcaption>Figure 3 : Zoom sur le composant Carte. Notez le score (98%), les tags, et le lecteur
+                        intégré.</figcaption>
+                </figure>
+            </section>
+
+            <!-- 8. MAP 3D -->
+            <section id="3d-map">
+                <h2>8. Visualisation de Données : La Map 3D</h2>
+                <p>
+                    La page "Explore" constitue une prouesse technique de visualisation de données massives.
+                </p>
+
+                <figure>
+                    <img src="images/visuel_map.png" alt="Visualisation 3D de l'Espace Latent">
+                    <figcaption>Figure 4 : Projection UMAP de 7000+ albums. Chaque point est un album. Les couleurs
+                        représentent les clusters de genres dominants.</figcaption>
+                </figure>
+
+                <h3>Principe Technique : Réduction de Dimensionnalité</h3>
+                <p>
+                    Les vecteurs d'albums existent dans un espace à 384 dimensions, impossible à visualiser pour
+                    l'humain. Nous utilisons l'algorithme <strong>UMAP (Uniform Manifold Approximation and
+                        Projection)</strong> pour projeter ces vecteurs dans un espace Euclidien 3D (X, Y, Z).
+                </p>
+                <ul>
+                    <li><strong>Préservation de la topologie locale :</strong> Contrairement à PCA, UMAP préserve les
+                        relations de voisinage. Deux points proches dans la 3D sont garantis d'être sémantiquement
+                        proches dans l'espace d'origine.</li>
+                    <li><strong>Structure Globale :</strong> L'algorithme révèle la structure macroscopique de la
+                        musique. On observe physiquement des "continents" (Metal, Jazz, Electro) et des "isthmes" de
+                        transition (Jazz-Fusion, Industrial Metal).</li>
+                </ul>
+
+                <h3>Interactivité Avancée</h3>
+                <p>
+                    La carte n'est pas statique. Elle implémente un callback bi-directionnel :
+                    <br><strong>Clic sur un point ➔ Callback Streamlit ➔ Fetch API Deezer ➔ Affichage Sidebar.</strong>
+                    <br>Cela transforme la visualisation abstraite en outil d'exploration concret ("Digging").
+                </p>
+            </section>
+
+            <!-- 9. PATHFINDER -->
+            <section id="pathfinder">
+                <h2>9. Cas Complexe : Le Music Pathfinder</h2>
+                <p>
+                    Cette fonctionnalité innovante permet de tracer un itinéraire musical entre deux artistes
+                    arbitraires, générant une playlist de transition fluide.
+                </p>
+
+                <h3>Algorithme : Interpolation dans l'Espace Latent</h3>
+                <p>
+                    Soit $A$ le vecteur de l'album de départ et $B$ le vecteur d'arrivée. Nous calculons une série de
+                    points $P_t$ le long du segment reliant $A$ à $B$.
+                </p>
+                <div class="alert" style="text-align:center;">
+                    $P_t = A + t \times (B - A)$ &nbsp;&nbsp; où $t \in [0, 1]$
+                </div>
+                <p>
+                    Pour chaque point théorique $P_t$ (qui ne correspond à aucun album existant), nous effectuons une
+                    recherche <em>Nearest Neighbor</em> pour trouver l'album réel le plus proche dans notre base de
+                    données.
+                </p>
+
+                <h3>Défis & Solutions</h3>
+                <ul>
+                    <li><strong>Problème de Répétition :</strong> Si deux points d'interpolation sont trop proches, ils
+                        "tombent" sur le même album voisin.</li>
+                    <li><strong>Algorithme de Deduplication :</strong> Nous avons implémenté une heuristique
+                        "Look-ahead". Si le plus proche voisin est déjà dans le chemin, l'algorithme inspecte les
+                        voisins de rang $k+1, k+2...$ jusqu'à trouver un album inédit, garantissant un chemin varié.
+                    </li>
+                </ul>
+
+                <figure>
+                    <img src="images/visuel_pathfinder.png" alt="Music Pathfinder">
+                    <figcaption>Figure 5 : Un voyage généré par le Pathfinder. Chaque étape représente un pas sémantique
+                        vers la destination.</figcaption>
+                </figure>
+            </section>
+
+            <!-- 10. CONCLUSION -->
+            <section id="conclusion">
+                <h2>10. Bilan & Perspectives</h2>
+
+                <p>
+                    Ce projet a permis de développer une expertise concrète sur les architectures <strong>IA Modernes
+                        (RAG/Vector Search)</strong>. Il répond à la problématique initiale en proposant une méthode
+                    d'exploration musicale libérée des biais de popularité.
+                </p>
+
+                <h3>Apports Techniques Majeurs</h3>
+                <ul>
+                    <li>Maîtrise de l'écosystème <strong>Vector Search</strong> (Milvus, Embeddings).</li>
+                    <li>Intégration de <strong>LLM en production</strong> pour des tâches de raisonnement (pas juste de
+                        génération de texte).</li>
+                    <li>Conception d'une <strong>UX fluide</strong> pour rendre accessibles des concepts de Data Science
+                        complexes (Espace latent, vecteurs).</li>
+                </ul>
+
+                <h3>Pistes d'Amélioration (Roadmap)</h3>
+                <ul>
+                    <li><strong>Analyse Audio (Hybrid RAG) :</strong> Enrichir les vecteurs texte avec des features
+                        audio extraites directement des fichiers mp3 (MFCC, Spectrogrammes via Librosa) pour une
+                        précision accrue sur l'instrumentation.</li>
+                    <li><strong>Feedback Loop :</strong> Utiliser les clics utilisateurs pour affiner le modèle
+                        d'embedding (Fine-tuning via Triplet Loss).</li>
+                    <li><strong>Déploiement Cloud :</strong> Migration vers une architecture Serverless (AWS Lambda +
+                        Pinecone) pour réduire les coûts d'infrastructure.</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

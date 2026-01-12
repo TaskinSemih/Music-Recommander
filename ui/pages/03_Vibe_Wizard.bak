@@ -1,0 +1,135 @@
+import streamlit as st
+import requests
+import os
+import sys
+
+# Fix import path to reach sibling directory components
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from components import load_global_css, display_album_card
+
+# Configuration
+API_URL = os.getenv("API_URL", "http://localhost:8000")
+
+st.set_page_config(page_title="Vibe Wizard", layout="wide", page_icon="🔮")
+load_global_css()
+
+st.title("Vibe Wizard")
+st.markdown("Let the AI find music matching your exact mood.")
+
+# --- WIZARD CONTROLS (Custom Styled Container) ---
+with st.container():
+    st.markdown("""
+    <div style="background-color: #181818; padding: 20px; border-radius: 10px; border: 1px solid #282828; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;">🎚️ Define your Vibe</h3>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown("**⚡ Energy**")
+        energy = st.select_slider(
+            "Energy Level",
+            options=["Dodo / Ambient", "Calme", "Modéré", "Énergique", "Brutal / Violent"],
+            value="Modéré",
+            label_visibility="collapsed"
+        )
+        
+    with col2:
+        st.markdown("**🌑 Atmosphere**")
+        atmosphere = st.select_slider(
+            "Emotional Color",
+            options=["Ténèbres / Dépressif", "Sombre / Mélancolique", "Neutre", "Lumineux / Joyeux", "Eupharique"],
+            value="Neutre",
+            label_visibility="collapsed"
+        )
+        
+    with col3:
+        st.markdown("**🤯 Complexity**")
+        complexity = st.select_slider(
+            "Intellectual Level",
+            options=["Minimaliste / Simple", "Direct / Catchy", "Standard", "Travaillé", "Avant-Garde / Technique"],
+            value="Standard",
+            label_visibility="collapsed"
+        )
+    
+    st.write("")
+    st.markdown("**🎹 Instrumentation**")
+    instruments = st.multiselect(
+        "Dominant textures",
+        ["Guitare Acoustique", "Guitare Électrique Saturée", "Synthétiseurs", "Piano", "Orchestral", "Basse lourde", "Batterie rapide", "Voix féminine", "Growl / Cri"],
+        default=[],
+        label_visibility="collapsed"
+    )
+
+    st.write("")
+    generate_btn = st.button("🔮 Generate Vibe", type="primary", use_container_width=True)
+
+# --- LOGIC ---
+def get_keywords(energy, atmosphere, complexity, instruments):
+    keywords = []
+    
+    # Energy Mapping
+    if energy == "Dodo / Ambient": keywords.append("ambient drone sleep meditation slow calm quiet")
+    elif energy == "Calme": keywords.append("calm slow acoustic soft ballad")
+    elif energy == "Modéré": keywords.append("mid-tempo rhythmic groovy")
+    elif energy == "Énergique": keywords.append("energetic fast rock upbeat hazardous")
+    elif energy == "Brutal / Violent": keywords.append("brutal violent aggressive blast-beat heavy chaos intensity")
+    
+    # Atmosphere Mapping
+    if atmosphere == "Ténèbres / Dépressif": keywords.append("suffering depressive suicidal doom horror dark scary")
+    elif atmosphere == "Sombre / Mélancolique": keywords.append("melancholic sad dark emotional nostalgic cold rainy")
+    elif atmosphere == "Neutre": keywords.append("")
+    elif atmosphere == "Lumineux / Joyeux": keywords.append("bright happy joyful warm summer uplifting")
+    elif atmosphere == "Eupharique": keywords.append("euphoric ecstatic epic glory victory")
+    
+    # Complexity Mapping
+    if complexity == "Minimalist / Simple": keywords.append("minimalist repetitive simple loop drone")
+    elif complexity == "Direct / Catchy": keywords.append("pop structure catchy verse-chorus simple efficient")
+    elif complexity == "Standard": keywords.append("")
+    elif complexity == "Travaillé": keywords.append("progressive structured rich layers")
+    elif complexity == "Avant-Garde / Technique": keywords.append("technical complex avant-garde experimental odd-time signatures dissonant jazz-fusion abstract")
+    
+    # Instruments
+    if instruments:
+        keywords.append(" ".join(instruments))
+        
+    return " ".join(keywords)
+
+# --- EXECUTION ---
+if generate_btn:
+    # 1. Construct Query
+    semantic_query = get_keywords(energy, atmosphere, complexity, instruments)
+    
+    st.success(f"Generated Semantic Query: *\"{semantic_query}\"*")
+    
+    with st.spinner("Consulting the Oracle..."):
+        try:
+            # 2. Call API
+            params = {
+                "query": semantic_query,
+                "top_k": 12,
+                "sort_by": "score"
+            }
+            
+            response = requests.post(f"{API_URL}/search", params=params)
+            
+            if response.status_code == 200:
+                data = response.json()
+                results = data.get("results", [])
+                
+                if results:
+                    st.markdown(f"### {len(results)} Matches Found")
+                    
+                    # 3. Display Results (Grid View)
+                    cols = st.columns(3)
+                    for i, album in enumerate(results):
+                        with cols[i % 3]:
+                            display_album_card(album, i)
+                else:
+                    st.warning("The Oracle is silent... Try different settings.")
+            else:
+                st.error(f"Oracle Error: {response.text}")
+                
+        except Exception as e:
+            st.error(f"Connection Error: {e}")
