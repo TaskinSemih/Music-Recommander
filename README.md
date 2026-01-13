@@ -75,11 +75,12 @@ streamlit run ui/01_Search.py
 
 ```mermaid
 graph TD
-    User[Utilisateur] -->|Streamlit Interface| UI[Frontend]
-    UI -->|JSON HTTP| API[Backend FastAPI]
-    API -->|Vector Search| DB[(Milvus DB)]
-    API -->|Inference| LLM[Groq (Llama 3)]
-    API -->|Data Read| Lake[Parquet Files]
+    User["Utilisateur"] -->|"Streamlit Interface"| UI["Frontend"]
+    UI -->|"JSON HTTP"| API["Backend FastAPI"]
+    API -->|"Vector Search"| DB["Milvus DB"]
+    API -->|"Inference"| LLM["Groq - Llama 3"]
+    API -->|"Data Read"| Lake["Parquet Files"]
+
 ```
 
 ---
