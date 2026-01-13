@@ -66,7 +66,7 @@ streamlit run ui/01_Search.py
 
 ## 📚 Documentation & Contribution
 
-*   **📘 [Documentation Technique Complète](docs/index.html)** : Architecture détaillée, algorithmes et explications théoriques.
+*   **📘 [Documentation Technique Complète](https://1music-1recommender1.netlify.app/)** : Architecture détaillée, algorithmes et explications théoriques.
 *   **🤝 [Guide de Contribution](CONTRIBUTING.md)** : Comment installer l'environnement de dév et contribuer au projet (pour les néophytes !).
 
 ---
