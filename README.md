@@ -20,7 +20,7 @@ Utilise le **NLP (Sentence-Transformers)**, une **Base Vectorielle (Milvus)** et
 *   **🧭 Music Pathfinder** : Génère un voyage musical fluide (interpolation vectorielle) entre deux artistes.
 *   **🎧 Lecteur Hybride** : Écoute immédiate via Deezer, YouTube ou GutsOfDarkness.
 
-> **[📖 Voir la Documentation Complète (HTML)](docs/index.html)**
+> **[📖 Voir la Documentation Complète (HTML)](https://1music-1recommender1.netlify.app/)**
 
 ---
 
@@ -71,8 +71,8 @@ streamlit run ui/01_Search.py
 
 ## 📚 Documentation & Contribution
 
-*   **📘 [Documentation Technique Complète](docs/index.html)** : Architecture détaillée, algorithmes et explications théoriques.
-*   **🤝 [Guide de Contribution](CONTRIBUTING.md)** : Comment installer l'environnement de dév et contribuer au projet (pour les néophytes !).
+*   **📘 [Documentation Technique Complète](https://1music-1recommender1.netlify.app/)** : Architecture détaillée, algorithmes et explications théoriques.
+*   **🤝 [Guide de Contribution](CONTRIBUTING.md)** : Comment installer l'environnement de dév et contribuer au projet !.
 
 ---
 
@@ -80,11 +80,12 @@ streamlit run ui/01_Search.py
 
 ```mermaid
 graph TD
-    User[Utilisateur] -->|Streamlit Interface| UI[Frontend]
-    UI -->|JSON HTTP| API[Backend FastAPI]
-    API -->|Vector Search| DB[(Milvus DB)]
-    API -->|Inference| LLM[Groq (Llama 3)]
-    API -->|Data Read| Lake[Parquet Files]
+    User["Utilisateur"] -->|"Streamlit Interface"| UI["Frontend"]
+    UI -->|"JSON HTTP"| API["Backend FastAPI"]
+    API -->|"Vector Search"| DB["Milvus DB"]
+    API -->|"Inference"| LLM["Groq - Llama 3"]
+    API -->|"Data Read"| Lake["Parquet Files"]
+
 ```
 
 ---
