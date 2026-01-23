@@ -1,5 +1,9 @@
 import os
 from groq import Groq
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Using environment variable for security
 API_KEY = os.environ.get("GROQ_API_KEY")

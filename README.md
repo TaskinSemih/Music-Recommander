@@ -52,6 +52,11 @@ cd music-recommender
 # 2. Installer les dépendances
 pip install -r requirements.txt
 
+# 3. Configuration
+cp .env.example .env
+# Ouvrez le fichier .env et ajoutez votre Clé API Groq (GROQ_API_KEY)
+# Obtenez une clé gratuite ici : https://console.groq.com/keys
+
 # 3. Lancer la base de données (Milvus)
 docker-compose up -d
 
